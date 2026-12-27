@@ -1,0 +1,44 @@
+{
+  "recipes": [
+    {
+      "id": "d3a000000001",
+      "title": "[합성 예제] 실험 배정 비율 불일치와 이벤트 누락 구분",
+      "source": "분석 레시피 프로젝트 합성 예제",
+      "data_origin": "synthetic_demo",
+      "source_url": "http://127.0.0.1:18765/demo/experiment-allocation.html",
+      "question_types": ["A02"],
+      "keywords": ["표본 배정 비율", "표본 비율 불일치", "SRM", "sample ratio mismatch", "allocation ratio", "experiment allocation", "A/B test", "event loss"],
+      "case_summary": "계획한 1:1 비율로 사용자 단위 무작위 배정한 가상의 A/B 실험이다. 배정 원장의 두 그룹이 998명·1,002명이고 분석 이벤트에서는 850명·1,000명이다. 생성 규칙상 이벤트 일부를 버려 만든 합성 예제이며 실제 제품 실험은 아니다.",
+      "approach": ["배정 원장과 분석 이벤트에서 실험에 배정된 고유 사용자 수를 각각 집계한다.", "계획한 그룹별 배정 비율과 관측 인원 비율을 비교하고 배정 단계와 이벤트 기록 단계의 차이를 분리한다."],
+      "evidence": [
+        {"claim": "배정 원장 998명·1,002명, 분석 이벤트 850명·1,000명. 생성 규칙이 제거한 이벤트는 각각 148명·2명이다.", "context": "합성 예제 원문의 그룹별 고유 사용자 수 표"}
+      ],
+      "limitations": "합성 수치로 절차만 설명한다. 실제 로그 누락 원인, 실험 효과, 적정 표본 크기 및 검정력은 다루지 않는다.",
+      "recipe": {
+        "when_to_use": "실험 배정 비율과 실제 그룹별 인원수의 대조가 필요할 때",
+        "required_inputs": ["계획 배정 비율", "안정적인 배정 단위 ID", "배정 원장과 분석 이벤트"],
+        "steps": ["같은 코호트 기준으로 실험군과 대조군의 배정 단위 수를 센다.", "배정과 이벤트 기록을 대조해 각 단계의 손실을 계산한다."],
+        "validation": ["표본 비율 불일치(SRM, sample ratio mismatch)가 어느 수집 단계부터 나타나는지 점검한다."],
+        "outputs_and_cautions": {
+          "outputs": ["배정 단계별 그룹 수와 누락 수 표"],
+          "cautions": ["배정 이상이나 로그 누락을 실험 효과로 해석하지 않는다."]
+        }
+      }
+    }
+  ],
+  "references": [
+    {
+      "id": "d3a000000002",
+      "title": "[합성 예제] 로그 정합성 점검과 이벤트 계약",
+      "source": "분석 레시피 프로젝트 방법론 예제",
+      "category": "방법론 참고자료",
+      "data_origin": "synthetic_demo",
+      "source_url": "http://127.0.0.1:18765/demo/tracking-integrity.html",
+      "question_types": ["A04"],
+      "keywords": ["로그 정합성", "이벤트 계약", "이벤트 검증", "중복 이벤트", "지연 도착", "tracking integrity", "event logging validation", "duplicate events"],
+      "summary": "가상 서비스에서 발생한 사용자 행동이 이벤트 로그에 누락 또는 중복되어 기록되는지 검증하는 체크리스트다. 무작위 대조 실험을 수행하지 않았다.",
+      "approach": ["원천의 고유 이벤트 ID 집합과 적재된 로그의 ID 집합을 대조하고 누락과 중복을 따로 계산한다.", "이벤트 발생 시각과 수집 시각을 분리해 늦게 들어오는 이벤트에 적용할 집계 기준을 정한다."],
+      "limitations": "합성 검증 절차다. 실제 서비스 로그나 효과 측정 결과가 없으며 인과 추론에 쓰지 않는다."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "label": "experimental_evidence_guard_not_semantic_truth",
+  "primary_min_cosine": 0.45,
+  "checks_min_cosine": 0.45,
+  "max_concept_document_fraction": 0.35,
+  "minimum_anchor_coverage": 0.5,
+  "minimum_check_concepts": 2,
+  "max_partial_per_kind": 2,
+  "top_k_per_kind": 5,
+  "rrf_k": 60,
+  "note": "Frozen before new holdout outputs; no case IDs, labels, paid APIs or production switch."
+}

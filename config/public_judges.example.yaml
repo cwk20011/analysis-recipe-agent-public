@@ -1,0 +1,18 @@
+# Copy this example to public_judges.yaml in your local working copy.
+# No judge is configured by default. Set active to two names from judges.
+#
+# Example structure. Replace every example endpoint and model ID before use.
+# active: [judge-a, judge-b]
+# judges:
+#   - name: judge-a
+#     provider: openai_compat
+#     base_url: https://api-a.example.invalid/v1
+#     model: replace-with-first-model-id
+#     api_key_env: RECIPE_JUDGE_A_KEY
+#   - name: judge-b
+#     provider: openai_compat
+#     base_url: https://api-b.example.invalid/v1
+#     model: replace-with-second-model-id
+#     api_key_env: RECIPE_JUDGE_B_KEY
+active: []
+judges: []

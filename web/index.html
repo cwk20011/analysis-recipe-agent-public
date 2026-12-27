@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>분석 레시피 검색</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h8.5A3.5 3.5 0 0 1 17 8v11.5H8.5A3.5 3.5 0 0 1 5 16V4.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h6M8 11.5h6M8 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>분석 레시피</span></div><div class="topbar-actions"><span class="top-note">내 라이브러리</span><button id="open-criteria" type="button" aria-haspopup="dialog">분류·심사 기준</button></div></div></header>
+<main>
+  <section class="search-panel" aria-label="라이브러리 검색"><h1>분석 레시피 검색</h1><form id="search-form"><label class="sr-only" for="query">분석 질문 또는 검색어</label><span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.7" cy="10.7" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m15.4 15.4 4.1 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><input id="query" type="search" placeholder="사례, 주제, 분석 방법을 검색하세요" autocomplete="off"><button type="submit">검색</button></form><div class="suggestions"><span>추천 검색어</span><button type="button" data-suggestion>A/B 실험</button><button type="button" data-suggestion>검색 관련성</button><button type="button" data-suggestion>SEO 분석</button></div></section>
+  <section class="library" id="library"><div class="library-heading"><h2>라이브러리</h2><button class="reset" id="reset" type="button">초기화 <span aria-hidden="true">↺</span></button></div>
+  <div class="controls"><div class="tabs" role="group" aria-label="자료 종류"><button class="tab active" data-tab="all" aria-pressed="true">전체 <span id="all-count">—</span></button><button class="tab" data-tab="recipes" aria-pressed="false">레시피 <span id="recipe-count">—</span></button><button class="tab" data-tab="references" aria-pressed="false">참고자료 <span id="reference-count">—</span></button></div><label class="filter"><span>유형</span><select id="type-filter"><option value="">전체 유형</option></select></label></div>
+  <div class="result-heading"><h3 id="result-title">전체 자료</h3><p id="result-count" aria-live="polite">자료를 불러오는 중입니다.</p></div><div id="notice" class="notice" role="status" hidden></div><div id="cards" class="cards"></div><div id="empty" class="empty" hidden><span>⌕</span><h3>일치하는 자료가 없습니다</h3><p>다른 검색어나 유형으로 다시 찾아보세요.<br>표현이 다르면 관련 자료가 검색되지 않을 수 있습니다.</p></div></section>
+</main>
+<dialog id="detail"><div class="dialog-top"><span id="detail-kind" class="pill"></span><button id="close-detail" type="button" aria-label="상세 화면 닫기">×</button></div><div id="detail-body"></div></dialog>
+
+<dialog id="criteria" aria-labelledby="criteria-title" aria-describedby="criteria-intro">
+  <div class="criteria-top"><h2 id="criteria-title">분류·심사 기준</h2><button id="close-criteria" type="button" aria-label="기준 안내 닫기">×</button></div>
+  <div class="criteria-body">
+    <p id="criteria-intro">자료를 수록할지 판단하는 기준과, 어떤 분석인지 나타내는 유형을 따로 봅니다.</p>
+    <nav class="criteria-nav" aria-label="기준 안내 바로가기"><a href="#criteria-review">심사 기준</a><a href="#criteria-kinds">자료 구분</a><a href="#criteria-taxonomy-title">유형 설명</a></nav>
+    <div class="criteria-grid">
+      <section aria-labelledby="criteria-review"><h3 id="criteria-review">심사할 때 확인하는 네 가지</h3>
+        <ol class="criteria-rules">
+          <li><strong>분석 사례 범위에 드나요?</strong><p>사용자·고객·제품·사업 운영·데이터 검증·분석 방법을 다룹니다. 서버·DB·개발 도구의 성능이나 컴퓨팅 비용이 중심인 글은 제외합니다.</p></li>
+          <li><strong>구체적인 분석 질문이 있나요?</strong><p>무엇을 알아보거나 비교·검증했는지 분명해야 합니다. 기술 소개만으로는 충분하지 않습니다.</p></li>
+          <li><strong>분석에 사용한 근거가 있나요?</strong><p>회사 실제 데이터, 외부 공개 데이터, 분석 방법을 실질적으로 검증한 시뮬레이션·벤치마크를 인정합니다. 설명용 가상 예시는 구분합니다.</p></li>
+          <li><strong>질문에 답하는 정량 결과가 있나요?</strong><p>효과·비율·변화·오차·비교 등 분석 결과가 필요합니다. 회사 규모나 도구의 기능 개수 같은 배경 수치만으로는 통과하지 않습니다.</p></li>
+        </ol>
+        <p class="criteria-note">점수를 합산하기보다 항목별 충족 여부를 봅니다. 결과 이후의 의사결정·실행이나 매출 개선은 필수 조건이 아닙니다.</p>
+      </section>
+      <section aria-labelledby="criteria-kinds"><h3 id="criteria-kinds">수록 자료의 구분</h3>
+        <dl class="criteria-kinds">
+          <dt>분석 레시피</dt><dd>범위·질문·근거·정량 결과를 확인하고, 재사용할 분석 절차와 한계를 정리한 자료입니다. 후보 판정 후 원문 확인과 수록 절차를 거칩니다.</dd>
+          <dt>방법론 참고자료</dt><dd>레시피 기준을 모두 충족하지 않아도 재사용할 방법이 유용한 자료입니다. 별도 검토·사람 승인 후 수록하며, 설명용 예시를 실제 성과로 표현하지 않습니다.</dd>
+          <dt>검토 대기</dt><dd>본문이 불완전하거나 근거·판정·유형이 불확실한 자료입니다. 확인 전에는 수록 자료로 표시하지 않습니다.</dd>
+          <dt>제외</dt><dd>범위 밖이거나 레시피 필수 기준을 명확히 충족하지 못한 글입니다. 유용한 방법론 자료인지는 별도로 검토할 수 있습니다.</dd>
+        </dl>
+        <p class="criteria-note">두 모델의 후보 합의와 원문 확인 또는 사람의 개별 승인으로 레시피를 수록합니다. 심사 오류나 의견 불일치는 자동 수록하지 않습니다.</p>
+      </section>
+    </div>
+    <section class="criteria-taxonomy" aria-labelledby="criteria-taxonomy-title">
+      <h3 id="criteria-taxonomy-title">분석 질문 유형</h3>
+      <p>한 글에 여러 유형을 붙일 수 있습니다. 유형 태그는 수록 자격과 별개의 분류이며, 맞는 유형이 없으면 바로 제외하지 않고 검토합니다.</p>
+      <div class="criteria-grid"><section aria-labelledby="criteria-analyst"><h4 id="criteria-analyst">분석 질문 · A 유형</h4><dl id="criteria-types-A" class="criteria-types"><dd>자료를 불러오면 유형 설명이 표시됩니다.</dd></dl></section><section aria-labelledby="criteria-scientist"><h4 id="criteria-scientist">분석 방법 · D 유형</h4><dl id="criteria-types-D" class="criteria-types"><dd>자료를 불러오면 유형 설명이 표시됩니다.</dd></dl></section></div>
+    </section>
+  </div>
+</dialog>
+<script src="/app.js" defer></script></body></html>

@@ -1,0 +1,10 @@
+# Copy this example to sources.yaml in your local working copy.
+# Add public feeds that allow the collection you intend to run.
+#
+# sources:
+#   - id: example_feed
+#     name: Example feed
+#     feed_url: https://example.invalid/feed.xml
+#     body: feed
+#     backfill: false
+sources: []

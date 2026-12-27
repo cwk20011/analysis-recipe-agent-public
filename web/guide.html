@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>분석 레시피 사용 가이드</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif;
+      color: #192638;
+      background: #f5f8fc;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .layout { width: min(100% - 2rem, 56rem); margin-inline: auto; }
+    header { border-bottom: 1px solid #d9e1ee; background: white; }
+    header .layout { min-height: 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    main { padding-block: clamp(1.75rem, 6vw, 4rem); }
+    h1, h2, h3 { line-height: 1.25; letter-spacing: -.04em; word-break: keep-all; margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.6rem); }
+    h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+    h3 { font-size: 1.04rem; }
+    p { margin: .55rem 0 0; }
+    .lead { font-size: 1.1rem; max-width: 39rem; color: #3f5068; }
+    a { color: #194998; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #194998; outline-offset: 4px; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin-block: 1.1rem 1.8rem; }
+    nav a { min-height: 2.3rem; align-content: center; font-weight: 650; }
+    section { margin-top: 1rem; padding: clamp(1rem, 3vw, 1.65rem); background: white; border: 1px solid #d9e1ee; border-radius: .9rem; }
+    section > p, .flow li p { color: #3f5068; }
+    ol { padding-left: 1.5rem; }
+    li + li { margin-top: .45rem; }
+    .example { background: #eef5ff; border-radius: .55rem; padding: .7rem .85rem; }
+    .flow { padding-left: 1.5rem; }
+    .flow li { padding: .35rem 0 .65rem .3rem; border-bottom: 1px solid #e5ecf6; }
+    .flow li:last-child { border-bottom: 0; }
+    pre { background: #eef2f8; border-radius: .5rem; overflow: auto; padding: .75rem; }
+    code { font-size: .9em; }
+    .note { border-left: 3px solid #6490da; padding-left: .65rem; }
+  </style>
+</head>
+<body>
+  <header><div class="layout"><strong>분석 레시피</strong><a href="./">자료 검색</a></div></header>
+  <main class="layout">
+    <h1>분석 레시피 사용 가이드</h1>
+    <p class="lead">브라우저에서 사례를 찾아 읽거나, 내 모델에 검색 도구를 연결해 자료를 바탕으로 분석 계획을 세울 수 있습니다.</p>
+    <nav aria-label="가이드 목차">
+      <a href="#search">웹에서 자료 찾기</a>
+      <a href="#connect">내 모델에 연결하기</a>
+      <a href="#classification">분류와 수록 기준</a>
+      <a href="#host">내 검색 웹 띄우기</a>
+    </nav>
+
+    <section id="search" aria-labelledby="search-title">
+      <h2 id="search-title">웹에서 자료 찾기</h2>
+      <ol>
+        <li>찾고 싶은 분석 주제나 방법을 검색창에 입력합니다.</li>
+        <li>결과에서 레시피나 참고자료를 열어 활용 절차와 근거를 확인합니다.</li>
+        <li><strong>원문에서 자세히 보기</strong>로 검색 자료에 연결된 출처를 엽니다.</li>
+      </ol>
+      <p class="example">합성 예제에서는 <strong>실험 배정 비율 불일치</strong>, 67편 공개 카탈로그에서는 <strong>품절 미관측 수요 대체 구매</strong>를 검색해 보세요.</p>
+    </section>
+
+    <section id="connect" aria-labelledby="connect-title">
+      <h2 id="connect-title">내 모델에 연결하기</h2>
+      <p>저장소의 README에 따라 설치한 뒤 <code>python tools/setup_desktop_search.py --print-config</code>를 실행합니다. 나온 설정을 로컬 MCP를 지원하는 대화 앱에 등록하고 사용할 모델을 고릅니다.</p>
+      <p class="example"><strong>첫 질문</strong> “실험 배정 비율이 어긋나 보이는데, 실제 배정이 잘못된 건지 이벤트가 누락된 건지 어떻게 확인해?”</p>
+      <ol class="flow">
+        <li><h3>저장 자료 검색</h3><p>모델이 질문을 보내면 검색 도구가 실험 배정 레시피와 관련 참고자료를 찾습니다.</p></li>
+        <li><h3>활용할 근거 검토</h3><p>모델이 배정 원장 비교에 쓸 내용과 이벤트 누락 점검에 쓸 내용을 확인합니다.</p></li>
+        <li><h3>빠진 근거가 있을 때 재검색</h3><p>배정 레시피는 있는데 로그 점검 자료가 부족하면 그 관점만 다시 찾습니다. 원래 요청한 출처 조건은 다음 검색에도 이어집니다.</p></li>
+        <li><h3>분석 계획과 출처 확인</h3><p>모델이 내 데이터에 적용할 절차를 제안하고, 검사 도구는 답변에 남긴 출처와 활용 범위를 확인합니다.</p></li>
+      </ol>
+    </section>
+
+    <section id="classification" aria-labelledby="classification-title">
+      <h2 id="classification-title">분류와 수록 기준</h2>
+      <p><strong>분류</strong>는 어떤 분석에서 찾을 글인지 표시합니다. A는 실험 설계 같은 분석 업무, D는 인과추론 같은 데이터 과학 방법입니다. 한 글에는 여러 유형을 붙일 수 있습니다.</p>
+      <p><strong>심사</strong>에서는 분석 사례 범위, 구체적인 질문, 분석 근거, 질문에 답하는 수치를 확인합니다. 사용자가 고른 두 모델의 후보 판정에 원문과 초안 검토가 더해지면 레시피로 수록합니다. 참고자료는 별도로 검토하고, 근거가 불충분한 글은 검토 대기로 남깁니다.</p>
+    </section>
+
+    <section id="host" aria-labelledby="host-title">
+      <h2 id="host-title">내 검색 웹 띄우기</h2>
+      <p>개인용은 README의 로컬 웹 실행 명령으로 충분합니다. 사이트 주소를 공유하고 싶다면 검색 화면과 데이터를 정적 파일로 만들어 원하는 정적 호스팅에 올릴 수 있습니다.</p>
+      <pre><code>python tools/export_site.py --demo --out dist/static-web</code></pre>
+      <p class="note">기본 내보내기는 프로젝트에서 만든 합성 예제 두 편을 사용합니다. 내 자료를 배포할 때는 공개할 내용만 넣은 카탈로그를 지정하세요. 사이트 방문자는 배포된 <code>catalog.json</code> 전체를 읽을 수 있습니다. 글 심사에 쓰는 API 키는 로컬 환경에서 관리합니다.</p>
+    </section>
+  </main>
+</body>
+</html>
